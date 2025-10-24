@@ -1,0 +1,61 @@
+
+# Example config for the comeback bridging study
+paths:
+  papers: data/papers.csv
+  citations: data/citations.csv
+  authors: data/authors.csv
+  labels: data/author_labels.csv
+  paper_communities: null  # set to path if you already have communities
+  outdir: results
+  figdir: figures
+
+experiment:
+  random_seed: 42
+  observation:
+    min_gap_years: 3
+    window_mode: nonleaky  # 'nonleaky' enforced
+  community_detection:
+    use_precomputed: false
+    resolution: 1.0
+  bootstrap:
+    B: 1000
+    block_hours: 24
+
+modeling:
+  cv_folds: 5
+  test_size: 0.2
+  models:
+    rf:
+      n_estimators: 400
+      max_depth: null
+      class_weight: balanced
+    xgb:
+      n_estimators: 400
+      learning_rate: 0.05
+      max_depth: 6
+      subsample: 0.9
+      colsample_bytree: 0.9
+    lgbm:
+      n_estimators: 600
+      learning_rate: 0.05
+      num_leaves: 64
+      subsample: 0.9
+      colsample_bytree: 0.9
+    knn:
+      n_neighbors: 5
+    svm_rbf:
+      C: 1.0
+      gamma: "scale"
+    logreg:
+      C: 1.0
+      penalty: l2
+
+features:
+  include:
+    - ACC
+    - B
+    - XCC
+    - H_g
+  baseline:
+    - P
+    - h_index
